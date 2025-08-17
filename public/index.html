@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Meeting Notes Summarizer</title>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; margin: 24px; line-height: 1.4; }
+    .card { border: 1px solid #ddd; padding: 16px; margin-bottom: 16px; border-radius: 10px; }
+    label { font-weight: 600; display: block; margin-bottom: 6px; }
+    textarea, input[type="text"], input[type="email"] { width: 100%; box-sizing: border-box; padding: 8px; }
+    textarea { min-height: 180px; }
+    .row { display: grid; gap: 12px; grid-template-columns: 1fr; }
+    button { padding: 10px 14px; cursor: pointer; }
+    @media (min-width: 920px) {
+      .row { grid-template-columns: 1fr 1fr; }
+    }
+    .muted { color: #555; font-size: 13px; }
+    .small { font-size: 13px; }
+    .hidden { display: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+  </style>
+</head>
+<body>
+  <h1>AI Meeting Notes Summarizer & Sharer</h1>
+
+  <div class="card">
+    <p class="muted">Upload a .txt/.md transcript or paste text below. Optionally add a custom instruction (e.g., "Summarize in bullet points for executives").</p>
+    <div class="row">
+      <div>
+        <label for="file">Transcript File</label>
+        <input id="file" type="file" accept=".txt,.md" />
+      </div>
+      <div>
+        <label for="prompt">Custom Instruction</label>
+        <input id="prompt" type="text" placeholder="Summarize in bullet points and highlight action items" />
+      </div>
+    </div>
+    <div style="margin-top:12px">
+      <label for="text">Or Paste Transcript</label>
+      <textarea id="text" placeholder="Paste transcript text here..."></textarea>
+    </div>
+    <div style="margin-top:12px">
+      <button id="summarizeBtn">Generate Summary</button>
+      <span id="status" class="small muted"></span>
+    </div>
+  </div>
+
+  <div id="summaryCard" class="card hidden">
+    <label for="summary">Editable Summary (Markdown)</label>
+    <textarea id="summary" class="mono"></textarea>
+    <div style="margin-top:12px">
+      <label for="recipients">Share via Email (comma/space/semicolon separated)</label>
+      <input id="recipients" type="text" placeholder="alice@example.com, bob@work.com" />
+    </div>
+    <div style="margin-top:12px">
+      <label for="subject">Subject (optional)</label>
+      <input id="subject" type="text" placeholder="Meeting Summary" />
+    </div>
+    <div style="margin-top:12px">
+      <button id="shareBtn">Send Summary</button>
+      <span id="shareStatus" class="small muted"></span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
